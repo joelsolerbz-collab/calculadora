@@ -142,10 +142,15 @@ return Scaffold(
       String cuenta = _expresion + _pantalla;
       GrammarParser parsear = GrammarParser();
       ContextModel cm = ContextModel();
-      Expression expresion = parsear.parse(cuenta);
-
+      Expression expresion = parsear.parse(cuenta); //hace la operación matemática y devuelve el resultado
       double resultado = RealEvaluator(cm).evaluate(expresion).toDouble();
-      _pantalla = resultado.toString();
+
+      if (resultado % 1 == 0) {
+        _pantalla = resultado.toInt().toString(); //si el resultado es un número entero, lo muestra sin decimales
+      } else {
+        _pantalla = resultado.toString(); //si el resultado es un número decimal, lo muestra con decimales
+      }
+      
       _expresion = '';
       _nuevoNumero = true;
     });
