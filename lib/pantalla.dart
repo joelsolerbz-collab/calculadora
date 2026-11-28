@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:math_expressions/math_expressions.dart';
 
 //stateless para pantalla sin cambios y stateful para pantalla con cambios
 class PantallaCalculadora extends StatefulWidget {
@@ -78,7 +79,7 @@ return Scaffold(
               children: [
                 _botonCalc('0', () => _pulsarNumero('0')),
                 _botonCalc('.', () => _pulsarNumero('.')),
-                _botonCalc('=', () {}),
+                _botonCalc('=', () => _calcularResultado()),
                 _botonCalc('+', () => _pulsarOperacion('+')),
               ],
             )),
@@ -136,17 +137,17 @@ return Scaffold(
     });
   }
 
+  void _calcularResultado() {
+    setState(() {
+      String cuenta = _expresion + _pantalla;
+      GrammarParser parsear = GrammarParser();
+      ContextModel cm = ContextModel();
+      Expression expresion = parsear.parse(cuenta);
+
+      double resultado = RealEvaluator(cm).evaluate(expresion).toDouble();
+      _pantalla = resultado.toString();
+      _expresion = '';
+      _nuevoNumero = true;
+    });
+  }
 }
-
-
-
-
-
-
-         // crossAxisAlignment: CrossAxisAlignment.stretch, //comportamiento del eje cruzado
-         // children: [
-         //   Expanded(child: ElevatedButton(onPressed: () {}, child: Text('7'))), //flex sirve para dar proporción de espacio a los widgets hijos
-         //   Expanded(child: ElevatedButton(onPressed: () {}, child: Text('8'))),
-         //   Expanded(child: ElevatedButton(onPressed: () {}, child: Text('9'))),
-         //   Expanded(child: ElevatedButton(onPressed: () {}, child: Text('+'))),
-         // ],
