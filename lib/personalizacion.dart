@@ -11,4 +11,6 @@ class Personalizacion {
   // Medidas
   static const double radioBoton = 20;
   static const double radioDelBoton = 24;
+  static const double radioPantalla = 20;
+  static const double grosorBorde = 2;
 }

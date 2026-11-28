@@ -20,28 +20,34 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
   String _expresion = '';
   bool _nuevoNumero = false;
 
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Personalizacion.fondo,
-      body: Column(
+@override
+Widget build(BuildContext context) {
+  return Scaffold(
+    backgroundColor: Personalizacion.fondo,
+    body: SafeArea(
+      child: Column(
         children: [
           //pantalla de la calculadora
           Expanded(
             flex: 1,
             child: Container(
-              alignment: Alignment
-                  .centerRight, //alinear el texto a la derecha del contenedor
-              padding: EdgeInsets.all(16), //espaciado interno del contenedor
+              alignment: Alignment.centerRight,
+              padding: EdgeInsets.all(16), //espacio dentro de la caja
+              margin: EdgeInsets.all(8), //espacio fuera de la caja
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Personalizacion.radioPantalla),
+                border: Border.all(
+                  color: Personalizacion.operador,
+                  width: Personalizacion.grosorBorde,
+                ),
+              ),
               child: Text(
                 _pantalla,
                 style: GoogleFonts.caveat(
-                  textStyle: TextStyle(
-                    fontSize: 48,
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  )),
+                  fontSize: 48,
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
@@ -63,7 +69,6 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                     ],
                   ),
                 ),
-
                 //linea 1
                 Expanded(
                   child: Row(
@@ -93,9 +98,9 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _botonCalc('1', () => _pulsarNumero('1'),  Personalizacion.numero),
-                      _botonCalc('2', () => _pulsarNumero('2'),  Personalizacion.numero),
-                      _botonCalc('3', () => _pulsarNumero('3'),  Personalizacion.numero),
+                      _botonCalc('1', () => _pulsarNumero('1'), Personalizacion.numero),
+                      _botonCalc('2', () => _pulsarNumero('2'), Personalizacion.numero),
+                      _botonCalc('3', () => _pulsarNumero('3'), Personalizacion.numero),
                       _botonCalc('-', () => _pulsarOperacion('-'), Personalizacion.operador),
                     ],
                   ),
@@ -107,7 +112,7 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                     children: [
                       _botonCalc('0', () => _pulsarNumero('0'), Personalizacion.numero),
                       _botonCalc('.', () => _pulsarNumero('.'), Personalizacion.numero),
-                      _botonCalc('=', () => _calcularResultado() , Personalizacion.funcion),
+                      _botonCalc('=', _calcularResultado, Personalizacion.funcion),
                       _botonCalc('+', () => _pulsarOperacion('+'), Personalizacion.operador),
                     ],
                   ),
@@ -117,33 +122,36 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _botonCalc(String text, VoidCallback accion, Color color) {
-  return Expanded(
-    child: Padding(
-      padding: EdgeInsets.all(4),
-      child: ElevatedButton(
-        onPressed: accion,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: color,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(Personalizacion.radioDelBoton),
-          ),
-        ),
-        child: Text(
-          text,
-          style: GoogleFonts.caveat(
-            fontSize: 30,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
     ),
   );
 }
+
+  Widget _botonCalc(String text, VoidCallback accion, Color color) {
+    return Expanded(
+      child: Padding(
+        padding: EdgeInsets.all(4),
+        child: ElevatedButton(
+          onPressed: accion,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: color,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(
+                Personalizacion.radioDelBoton,
+              ),
+            ),
+          ),
+          child: Text(
+            text,
+            style: GoogleFonts.caveat(
+              fontSize: 30,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   //función para actualizar la pantalla al pulsar un número
   void _pulsarNumero(String n) {
