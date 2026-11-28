@@ -1,0 +1,13 @@
+import 'package:flutter/material.dart';
+
+// Clase que solo guarda valores de aspecto. No dibuja nada.
+class Personalizacion {
+  // Colores
+  static const Color fondo = Color(0xFF14121F);
+  static const Color numero = Color(0xFF2A2640);
+  static const Color operador = Color(0xFF9B7EDE);
+  static const Color funcion = Color(0xFF7DB8F0);
+
+  // Medidas
+  static const double radioBoton = 20;
+}
