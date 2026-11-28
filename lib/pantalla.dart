@@ -122,18 +122,21 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
 
   Widget _botonCalc(String text, VoidCallback accion, Color color) {
   return Expanded(
-    child: ElevatedButton(
-      onPressed: accion,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color,        
-        foregroundColor: Colors.white,
-      ),
-      child: Text(
-        text,
-        style: GoogleFonts.caveat(
-          textStyle: TextStyle(
-            fontSize: 24,
-            color: Colors.white,
+    child: Padding(
+      padding: EdgeInsets.all(4),
+      child: ElevatedButton(
+        onPressed: accion,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: color,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(Personalizacion.radioDelBoton),
+          ),
+        ),
+        child: Text(
+          text,
+          style: GoogleFonts.caveat(
+            fontSize: 30,
             fontWeight: FontWeight.bold,
           ),
         ),
