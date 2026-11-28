@@ -129,7 +129,9 @@ return Scaffold(
   //borrar el último dígito de la pantalla al pulsar el botón ⌫
   void _borrarUltimo() {
     setState(() {
-      if (_pantalla.length <= 1) {
+      if (_pantalla == 'Error' || _pantalla == 'Infinity' || _pantalla == '-Infinity') {
+        _pantalla = '0';
+      } else if (_pantalla.length <= 1) {
         _pantalla = '0';
       } else {
         _pantalla = _pantalla.substring(0, _pantalla.length - 1);
@@ -150,6 +152,7 @@ return Scaffold(
 
   void _calcularResultado() {
     setState(() {
+      try {
       String cuenta = _expresion + _pantalla;
       GrammarParser parsear = GrammarParser();
       ContextModel cm = ContextModel();
@@ -161,9 +164,15 @@ return Scaffold(
       } else {
         _pantalla = resultado.toString(); //si el resultado es un número decimal, lo muestra con decimales
       }
-      
+
       _expresion = '';
       _nuevoNumero = true;
+
+      } catch (e) {
+        _pantalla = 'Error';
+        _expresion = '';
+        _nuevoNumero = true;
+      }
     });
   }
 }
