@@ -10,6 +10,8 @@ class PantallaCalculadora extends StatefulWidget {
 
 class _PantallaCalculadoraState extends State<PantallaCalculadora> {
 String _pantalla = '0'; //variable para mostrar en la pantalla de la calculadora
+String _expresion = '';
+bool _nuevoNumero = false;
 
 
   @override
@@ -34,7 +36,7 @@ return Scaffold(
               children: [
                 _botonCalc('%', _borrarPantalla),
                 _botonCalc('AC', _borrarPantalla),
-                _botonCalc('AC', _borrarPantalla),
+                _botonCalc('C', _borrarPantalla),
                 _botonCalc('⌫', _borrarUltimo),
               ],
             )),
@@ -47,7 +49,7 @@ return Scaffold(
                 _botonCalc('7', () => _pulsarNumero('7')),
                 _botonCalc('8', () => _pulsarNumero('8')),
                 _botonCalc('9', () => _pulsarNumero('9')),
-                _botonCalc('/', () => _pulsarNumero('/')),
+                _botonCalc('/', () => _pulsarOperacion('/')),
               ],
             )),
             //linea 2
@@ -57,7 +59,7 @@ return Scaffold(
                 _botonCalc('4', () => _pulsarNumero('4')),
                 _botonCalc('5', () => _pulsarNumero('5')),
                 _botonCalc('6', () => _pulsarNumero('6')),
-                _botonCalc('x', () => _pulsarNumero('x')),
+                _botonCalc('x', () => _pulsarOperacion('*')),
               ],
             )),
             //linea 3
@@ -67,7 +69,7 @@ return Scaffold(
                 _botonCalc('1', () => _pulsarNumero('1')),
                 _botonCalc('2', () => _pulsarNumero('2')),
                 _botonCalc('3', () => _pulsarNumero('3')),
-                _botonCalc('-', () => _pulsarNumero('-')),
+                _botonCalc('-', () => _pulsarOperacion('-')),
               ],
             )),
             //linea 4
@@ -76,8 +78,8 @@ return Scaffold(
               children: [
                 _botonCalc('0', () => _pulsarNumero('0')),
                 _botonCalc('.', () => _pulsarNumero('.')),
-                _botonCalc('=', () => _pulsarNumero('=')),
-                _botonCalc('+', () => _pulsarNumero('+')),
+                _botonCalc('=', () {}),
+                _botonCalc('+', () => _pulsarOperacion('+')),
               ],
             )),
           ],
@@ -95,7 +97,10 @@ return Scaffold(
   //función para actualizar la pantalla al pulsar un número
   void _pulsarNumero(String n) { 
     setState(() {
-      if (_pantalla == '0') {
+      if (_nuevoNumero) {
+        _pantalla = n;
+        _nuevoNumero = false;
+      } else if (_pantalla == '0') {
         _pantalla = n;
       } else {
         _pantalla += n;
@@ -109,7 +114,7 @@ return Scaffold(
       _pantalla = '0';
     });
   }
-
+  //borrar el último dígito de la pantalla al pulsar el botón ⌫
   void _borrarUltimo() {
     setState(() {
       if (_pantalla.length <= 1) {
@@ -119,7 +124,17 @@ return Scaffold(
       }
     });
   }
-
+  //función para utilizar las operaciones matemáticas
+  void _pulsarOperacion(String op) {
+    setState(() {
+      if (_nuevoNumero == true && _expresion.isNotEmpty) {
+        _expresion = _expresion.substring(0, _expresion.length - 1) + op;
+      } else {
+        _expresion += _pantalla + op;
+      }
+      _nuevoNumero = true;
+    });
+  }
 
 }
 
