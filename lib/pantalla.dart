@@ -99,10 +99,19 @@ return Scaffold(
   void _pulsarNumero(String n) { 
     setState(() {
       if (_nuevoNumero) {
-        _pantalla = n;
+        if (n == '.') {
+          _pantalla = '0.';
+        } else {
+          _pantalla = n;
+        }
         _nuevoNumero = false;
-      } else if (_pantalla == '0') {
+      } else if (_pantalla == '0' && n == '.') {
+        _pantalla = '0.';
+      } 
+      else if (_pantalla == '0') {
         _pantalla = n;
+      } else if (n == '.' && _pantalla.contains('.')) {
+        // No hacer nada si ya hay un punto decimal
       } else {
         _pantalla += n;
       }
@@ -113,6 +122,8 @@ return Scaffold(
   void _borrarPantalla() {
     setState(() {
       _pantalla = '0';
+      _expresion = '';
+      _nuevoNumero = false;
     });
   }
   //borrar el último dígito de la pantalla al pulsar el botón ⌫
