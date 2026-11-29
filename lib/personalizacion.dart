@@ -19,4 +19,5 @@ class Personalizacion {
   static const String gatoOperador = 'assets/gato_morado.png';
   static const String gatoFuncion = 'assets/gato_azul.png';
   static const String bigotes = 'assets/bigotes.png';
+  static const String gatoAsomado = 'assets/gato_asomado.png';
 }

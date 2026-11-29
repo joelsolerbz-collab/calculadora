@@ -30,26 +30,40 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
             //pantalla de la calculadora
             Expanded(
               flex: 1,
-              child: Container(
-                alignment: Alignment.centerRight,
-                padding: EdgeInsets.all(16), //espacio dentro de la caja
-                margin: EdgeInsets.all(8), //espacio fuera de la caja
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(
-                    Personalizacion.radioPantalla,
-                  ),
-                  border: Border.all(
-                    color: Personalizacion.operador,
-                    width: Personalizacion.grosorBorde,
-                  ),
-                ),
-                child: Text(
-                  _pantalla,
-                  style: GoogleFonts.caveat(
-                    fontSize: 60,
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
+              child: Padding(
+                padding: EdgeInsets.only(top: 80), //hueco para que quepa el gateque
+                child: Stack(
+                  clipBehavior: Clip.none, //permite ir fuera de los limites de la caja
+                  children: [
+                    Container(
+                      width: double.infinity,
+                      height: double.infinity,
+                      alignment: Alignment.centerRight,
+                      padding: EdgeInsets.all(16), //espacio dentro de la caja
+                      margin: EdgeInsets.all(8), //espacio fuera de la caja
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(Personalizacion.radioPantalla),
+                        border: Border.all(
+                          color: Personalizacion.operador,
+                          width: Personalizacion.grosorBorde,
+                        ),
+                      ),
+                      child: Text(
+                        _pantalla,
+                        style: GoogleFonts.caveat(
+                          fontSize: 60,
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    //gato asomado
+                    Positioned(
+                      top: -123,
+                      left: -48,
+                      child: Image.asset(Personalizacion.gatoAsomado, width: 350),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -64,26 +78,10 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _botonCalc(
-                          '%',
-                          _pulsarPorcentaje,
-                          Personalizacion.gatoFuncion,
-                        ),
-                        _botonCalc(
-                          'AC',
-                          _borrarPantalla,
-                          Personalizacion.gatoFuncion,
-                        ),
-                        _botonCalc(
-                          'C',
-                          _borrarPantalla,
-                          Personalizacion.gatoFuncion,
-                        ),
-                        _botonCalc(
-                          '⌫',
-                          _borrarUltimo,
-                          Personalizacion.gatoFuncion,
-                        ),
+                        _botonCalc('%', _pulsarPorcentaje, Personalizacion.gatoFuncion),
+                        _botonCalc('AC', _borrarPantalla, Personalizacion.gatoFuncion),
+                        _botonCalc('C', _borrarPantalla, Personalizacion.gatoFuncion),
+                        _botonCalc('⌫', _borrarUltimo, Personalizacion.gatoFuncion),
                       ],
                     ),
                   ),
@@ -92,26 +90,10 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _botonCalc(
-                          '7',
-                          () => _pulsarNumero('7'),
-                          Personalizacion.gatoNumero,
-                        ),
-                        _botonCalc(
-                          '8',
-                          () => _pulsarNumero('8'),
-                          Personalizacion.gatoNumero,
-                        ),
-                        _botonCalc(
-                          '9',
-                          () => _pulsarNumero('9'),
-                          Personalizacion.gatoNumero,
-                        ),
-                        _botonCalc(
-                          '/',
-                          () => _pulsarOperacion('/'),
-                          Personalizacion.gatoOperador,
-                        ),
+                        _botonCalc('7', () => _pulsarNumero('7'), Personalizacion.gatoNumero),
+                        _botonCalc('8', () => _pulsarNumero('8'), Personalizacion.gatoNumero),
+                        _botonCalc('9', () => _pulsarNumero('9'), Personalizacion.gatoNumero),
+                        _botonCalc('/', () => _pulsarOperacion('/'), Personalizacion.gatoOperador),
                       ],
                     ),
                   ),
@@ -120,26 +102,10 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _botonCalc(
-                          '4',
-                          () => _pulsarNumero('4'),
-                          Personalizacion.gatoNumero,
-                        ),
-                        _botonCalc(
-                          '5',
-                          () => _pulsarNumero('5'),
-                          Personalizacion.gatoNumero,
-                        ),
-                        _botonCalc(
-                          '6',
-                          () => _pulsarNumero('6'),
-                          Personalizacion.gatoNumero,
-                        ),
-                        _botonCalc(
-                          'x',
-                          () => _pulsarOperacion('*'),
-                          Personalizacion.gatoOperador,
-                        ),
+                        _botonCalc('4', () => _pulsarNumero('4'), Personalizacion.gatoNumero),
+                        _botonCalc('5', () => _pulsarNumero('5'), Personalizacion.gatoNumero),
+                        _botonCalc('6', () => _pulsarNumero('6'), Personalizacion.gatoNumero),
+                        _botonCalc('x', () => _pulsarOperacion('*'), Personalizacion.gatoOperador),
                       ],
                     ),
                   ),
@@ -148,26 +114,10 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _botonCalc(
-                          '1',
-                          () => _pulsarNumero('1'),
-                          Personalizacion.gatoNumero,
-                        ),
-                        _botonCalc(
-                          '2',
-                          () => _pulsarNumero('2'),
-                          Personalizacion.gatoNumero,
-                        ),
-                        _botonCalc(
-                          '3',
-                          () => _pulsarNumero('3'),
-                          Personalizacion.gatoNumero,
-                        ),
-                        _botonCalc(
-                          '-',
-                          () => _pulsarOperacion('-'),
-                          Personalizacion.gatoOperador,
-                        ),
+                        _botonCalc('1', () => _pulsarNumero('1'), Personalizacion.gatoNumero),
+                        _botonCalc('2', () => _pulsarNumero('2'), Personalizacion.gatoNumero),
+                        _botonCalc('3', () => _pulsarNumero('3'), Personalizacion.gatoNumero),
+                        _botonCalc('-', () => _pulsarOperacion('-'), Personalizacion.gatoOperador),
                       ],
                     ),
                   ),
@@ -176,26 +126,10 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _botonCalc(
-                          '0',
-                          () => _pulsarNumero('0'),
-                          Personalizacion.gatoNumero,
-                        ),
-                        _botonCalc(
-                          '.',
-                          () => _pulsarNumero('.'),
-                          Personalizacion.gatoNumero,
-                        ),
-                        _botonCalc(
-                          '=',
-                          _calcularResultado,
-                          Personalizacion.gatoFuncion,
-                        ),
-                        _botonCalc(
-                          '+',
-                          () => _pulsarOperacion('+'),
-                          Personalizacion.gatoOperador,
-                        ),
+                        _botonCalc('0', () => _pulsarNumero('0'), Personalizacion.gatoNumero),
+                        _botonCalc('.', () => _pulsarNumero('.'), Personalizacion.gatoNumero),
+                        _botonCalc('=', _calcularResultado, Personalizacion.gatoFuncion),
+                        _botonCalc('+', () => _pulsarOperacion('+'), Personalizacion.gatoOperador),
                       ],
                     ),
                   ),
@@ -220,13 +154,17 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
               Image.asset(imagen, fit: BoxFit.contain),
 
               Transform.translate(
-                 offset: Offset(0, 6),  //-6 pixels
-                  child: Transform.scale( //escala de la imagen a relacion del contenedor
+                offset: Offset(0, 6), //-6 pixels
+                child: Transform.scale(
+                  //escala de la imagen a relacion del contenedor
                   scaleX: 1.2,
                   scaleY: 0.7,
-                  child: Image.asset(Personalizacion.bigotes, fit: BoxFit.contain),
-  ),
-),
+                  child: Image.asset(
+                    Personalizacion.bigotes,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
 
               Text(
                 text,
