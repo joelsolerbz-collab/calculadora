@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:math_expressions/math_expressions.dart';
-
+import 'package:math_expressions/math_expressions.dart'
+  show GrammarParser, ContextModel, Expression, RealEvaluator;
 import 'package:calculadora/personalizacion.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -62,10 +62,10 @@ Widget build(BuildContext context) {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _botonCalc('%', _pulsarPorcentaje, Personalizacion.funcion),
-                      _botonCalc('AC', _borrarPantalla, Personalizacion.funcion),
-                      _botonCalc('C', _borrarPantalla, Personalizacion.funcion),
-                      _botonCalc('⌫', _borrarUltimo, Personalizacion.funcion),
+                      _botonCalc('%', _pulsarPorcentaje, Personalizacion.gatoFuncion),
+                      _botonCalc('AC', _borrarPantalla, Personalizacion.gatoFuncion),
+                      _botonCalc('C', _borrarPantalla, Personalizacion.gatoFuncion),
+                      _botonCalc('⌫', _borrarUltimo, Personalizacion.gatoFuncion),
                     ],
                   ),
                 ),
@@ -74,10 +74,10 @@ Widget build(BuildContext context) {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _botonCalc('7', () => _pulsarNumero('7'), Personalizacion.numero),
-                      _botonCalc('8', () => _pulsarNumero('8'), Personalizacion.numero),
-                      _botonCalc('9', () => _pulsarNumero('9'), Personalizacion.numero),
-                      _botonCalc('/', () => _pulsarOperacion('/'), Personalizacion.operador),
+                      _botonCalc('7', () => _pulsarNumero('7'), Personalizacion.gatoNumero),
+                      _botonCalc('8', () => _pulsarNumero('8'), Personalizacion.gatoNumero),
+                      _botonCalc('9', () => _pulsarNumero('9'), Personalizacion.gatoNumero),
+                      _botonCalc('/', () => _pulsarOperacion('/'), Personalizacion.gatoOperador),
                     ],
                   ),
                 ),
@@ -86,10 +86,10 @@ Widget build(BuildContext context) {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _botonCalc('4', () => _pulsarNumero('4'), Personalizacion.numero),
-                      _botonCalc('5', () => _pulsarNumero('5'), Personalizacion.numero),
-                      _botonCalc('6', () => _pulsarNumero('6'), Personalizacion.numero),
-                      _botonCalc('x', () => _pulsarOperacion('*'), Personalizacion.operador),
+                      _botonCalc('4', () => _pulsarNumero('4'), Personalizacion.gatoNumero),
+                      _botonCalc('5', () => _pulsarNumero('5'), Personalizacion.gatoNumero),
+                      _botonCalc('6', () => _pulsarNumero('6'), Personalizacion.gatoNumero),
+                      _botonCalc('x', () => _pulsarOperacion('*'), Personalizacion.gatoOperador),
                     ],
                   ),
                 ),
@@ -98,10 +98,10 @@ Widget build(BuildContext context) {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _botonCalc('1', () => _pulsarNumero('1'), Personalizacion.numero),
-                      _botonCalc('2', () => _pulsarNumero('2'), Personalizacion.numero),
-                      _botonCalc('3', () => _pulsarNumero('3'), Personalizacion.numero),
-                      _botonCalc('-', () => _pulsarOperacion('-'), Personalizacion.operador),
+                      _botonCalc('1', () => _pulsarNumero('1'), Personalizacion.gatoNumero),
+                      _botonCalc('2', () => _pulsarNumero('2'), Personalizacion.gatoNumero),
+                      _botonCalc('3', () => _pulsarNumero('3'), Personalizacion.gatoNumero),
+                      _botonCalc('-', () => _pulsarOperacion('-'), Personalizacion.gatoOperador),
                     ],
                   ),
                 ),
@@ -110,10 +110,10 @@ Widget build(BuildContext context) {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _botonCalc('0', () => _pulsarNumero('0'), Personalizacion.numero),
-                      _botonCalc('.', () => _pulsarNumero('.'), Personalizacion.numero),
-                      _botonCalc('=', _calcularResultado, Personalizacion.funcion),
-                      _botonCalc('+', () => _pulsarOperacion('+'), Personalizacion.operador),
+                      _botonCalc('0', () => _pulsarNumero('0'), Personalizacion.gatoNumero),
+                      _botonCalc('.', () => _pulsarNumero('.'), Personalizacion.gatoNumero),
+                      _botonCalc('=', _calcularResultado, Personalizacion.gatoFuncion),
+                      _botonCalc('+', () => _pulsarOperacion('+'), Personalizacion.gatoOperador),
                     ],
                   ),
                 ),
@@ -126,32 +126,30 @@ Widget build(BuildContext context) {
   );
 }
 
-  Widget _botonCalc(String text, VoidCallback accion, Color color) {
-    return Expanded(
-      child: Padding(
-        padding: EdgeInsets.all(4),
-        child: ElevatedButton(
-          onPressed: accion,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: color,
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(
-                Personalizacion.radioDelBoton,
+Widget _botonCalc(String text, VoidCallback accion, String imagen) {
+  return Expanded(
+    child: Padding(
+      padding: EdgeInsets.all(4),
+      child: GestureDetector(
+        onTap: accion,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Image.asset(imagen, fit: BoxFit.contain),
+            Text(
+              text,
+              style: GoogleFonts.caveat(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
               ),
             ),
-          ),
-          child: Text(
-            text,
-            style: GoogleFonts.caveat(
-              fontSize: 30,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
   //función para actualizar la pantalla al pulsar un número
   void _pulsarNumero(String n) {
