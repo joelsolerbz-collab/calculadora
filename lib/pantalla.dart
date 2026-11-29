@@ -20,129 +20,141 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
   String _expresion = '';
   bool _nuevoNumero = false;
 
-  @override
+@override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Personalizacion.fondo,
-      body: SafeArea(
-        child: Column(
-          children: [
-            //pantalla de la calculadora
-            Expanded(
-              flex: 1,
-              child: Padding(
-                padding: EdgeInsets.only(top: 80), //hueco para que quepa el gateque
-                child: Stack(
-                  clipBehavior: Clip.none, //permite ir fuera de los limites de la caja
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      height: double.infinity,
-                      alignment: Alignment.centerRight,
-                      padding: EdgeInsets.all(16), //espacio dentro de la caja
-                      margin: EdgeInsets.all(8), //espacio fuera de la caja
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Personalizacion.radioPantalla),
-                        border: Border.all(
-                          color: Personalizacion.operador,
-                          width: Personalizacion.grosorBorde,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(Personalizacion.fondoGato, fit: BoxFit.cover),
+          ),
+          SafeArea(
+            child: Column(
+              children: [
+                //pantalla de la calculadora
+                Expanded(
+                  flex: 1,
+                  child: Padding(
+                    padding: EdgeInsets.only(top: 80), //hueco para que quepa el gateque
+                    child: Stack(
+                      clipBehavior: Clip.none, //permite ir fuera de los limites de la caja
+                      children: [
+                        Container(
+                          width: double.infinity,
+                          height: double.infinity,
+                          alignment: Alignment(0.8, -0.6),
+                          padding: EdgeInsets.all(16), //espacio dentro de la caja
+                          margin: EdgeInsets.all(8), //espacio fuera de la caja
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Personalizacion.radioPantalla),
+                            border: Border.all(
+                              color: Personalizacion.operador,
+                              width: Personalizacion.grosorBorde,
+                            ),
+                          ),
+                          child: Text(
+                            _pantalla,
+                            style: GoogleFonts.caveat(
+                              fontSize: 60,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
-                      ),
-                      child: Text(
-                        _pantalla,
-                        style: GoogleFonts.caveat(
-                          fontSize: 60,
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
+                        //gato asomado
+                        Positioned(
+                          top: -123,
+                          left: -48,
+                          child: Image.asset(Personalizacion.gatoAsomado, width: 350),
                         ),
-                      ),
+                        Positioned(
+                          bottom: 2,
+                          right: 32,
+                          child: Image.asset(Personalizacion.gatoMoradoAsomado, width: 120),
+                        ),
+                      ],
                     ),
-                    //gato asomado
-                    Positioned(
-                      top: -123,
-                      left: -48,
-                      child: Image.asset(Personalizacion.gatoAsomado, width: 350),
-                    ),
-                    Positioned(
-                    bottom: 2,
-                    right: 32,
-                    child: Image.asset(Personalizacion.gatoMoradoAsomado, width: 120),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
 
-            //botones de la calculadora
-            Expanded(
-              flex: 3,
-              child: Column(
-                children: [
-                  //linea 0
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _botonCalc('%', _pulsarPorcentaje, Personalizacion.gatoFuncion),
-                        _botonCalc('AC', _borrarPantalla, Personalizacion.gatoFuncion),
-                        _botonCalc('C', _borrarPantalla, Personalizacion.gatoFuncion),
-                        _botonCalc('⌫', _borrarUltimo, Personalizacion.gatoFuncion),
-                      ],
-                    ),
+                //botones de la calculadora
+                Expanded(
+                  flex: 3,
+                  child: Column(
+                    children: [
+                      //linea 0
+                      Expanded(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _botonCalc('%', _pulsarPorcentaje, Personalizacion.gatoFuncion),
+                            _botonCalc('AC', _borrarPantalla, Personalizacion.gatoFuncion),
+                            _botonCalc('C', _borrarPantalla, Personalizacion.gatoFuncion),
+                            _botonCalc('⌫', _borrarUltimo, Personalizacion.gatoFuncion),
+                          ],
+                        ),
+                      ),
+                      //linea 1
+                      Expanded(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _botonCalc('7', () => _pulsarNumero('7'), Personalizacion.gatoNumero),
+                            _botonCalc('8', () => _pulsarNumero('8'), Personalizacion.gatoNumero),
+                            _botonCalc('9', () => _pulsarNumero('9'), Personalizacion.gatoNumero),
+                            _botonCalc('/', () => _pulsarOperacion('/'), Personalizacion.gatoOperador),
+                          ],
+                        ),
+                      ),
+                      //linea 2
+                      Expanded(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _botonCalc('4', () => _pulsarNumero('4'), Personalizacion.gatoNumero),
+                            _botonCalc('5', () => _pulsarNumero('5'), Personalizacion.gatoNumero),
+                            _botonCalc('6', () => _pulsarNumero('6'), Personalizacion.gatoNumero),
+                            _botonCalc('x', () => _pulsarOperacion('*'), Personalizacion.gatoOperador),
+                          ],
+                        ),
+                      ),
+                      //linea 3
+                      Expanded(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _botonCalc('1', () => _pulsarNumero('1'), Personalizacion.gatoNumero),
+                            _botonCalc('2', () => _pulsarNumero('2'), Personalizacion.gatoNumero),
+                            _botonCalc('3', () => _pulsarNumero('3'), Personalizacion.gatoNumero),
+                            _botonCalc('-', () => _pulsarOperacion('-'), Personalizacion.gatoOperador),
+                          ],
+                        ),
+                      ),
+                      //linea 4
+                      Expanded(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _botonCalc('0', () => _pulsarNumero('0'), Personalizacion.gatoNumero),
+                            _botonCalc('.', () => _pulsarNumero('.'), Personalizacion.gatoNumero),
+                            _botonCalc('=', _calcularResultado, Personalizacion.gatoFuncion),
+                            _botonCalc('+', () => _pulsarOperacion('+'), Personalizacion.gatoOperador),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                  //linea 1
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _botonCalc('7', () => _pulsarNumero('7'), Personalizacion.gatoNumero),
-                        _botonCalc('8', () => _pulsarNumero('8'), Personalizacion.gatoNumero),
-                        _botonCalc('9', () => _pulsarNumero('9'), Personalizacion.gatoNumero),
-                        _botonCalc('/', () => _pulsarOperacion('/'), Personalizacion.gatoOperador),
-                      ],
-                    ),
-                  ),
-                  //linea 2
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _botonCalc('4', () => _pulsarNumero('4'), Personalizacion.gatoNumero),
-                        _botonCalc('5', () => _pulsarNumero('5'), Personalizacion.gatoNumero),
-                        _botonCalc('6', () => _pulsarNumero('6'), Personalizacion.gatoNumero),
-                        _botonCalc('x', () => _pulsarOperacion('*'), Personalizacion.gatoOperador),
-                      ],
-                    ),
-                  ),
-                  //linea 3
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _botonCalc('1', () => _pulsarNumero('1'), Personalizacion.gatoNumero),
-                        _botonCalc('2', () => _pulsarNumero('2'), Personalizacion.gatoNumero),
-                        _botonCalc('3', () => _pulsarNumero('3'), Personalizacion.gatoNumero),
-                        _botonCalc('-', () => _pulsarOperacion('-'), Personalizacion.gatoOperador),
-                      ],
-                    ),
-                  ),
-                  //linea 4
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _botonCalc('0', () => _pulsarNumero('0'), Personalizacion.gatoNumero),
-                        _botonCalc('.', () => _pulsarNumero('.'), Personalizacion.gatoNumero),
-                        _botonCalc('=', _calcularResultado, Personalizacion.gatoFuncion),
-                        _botonCalc('+', () => _pulsarOperacion('+'), Personalizacion.gatoOperador),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+                ),
+                // tercer hijo del colum (gateque durmiendo)
+                SizedBox(
+                  height: 70,
+                  child: Image.asset(Personalizacion.gatoDurmiendo, width: 200),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -21,4 +21,6 @@ class Personalizacion {
   static const String bigotes = 'assets/bigotes.png';
   static const String gatoAsomado = 'assets/gato_asomado.png';
   static const String gatoMoradoAsomado = 'assets/gato_morado_asomado.png';
+  static const String gatoDurmiendo = 'assets/gato_durmiendo.png';
+  static const String fondoGato = 'assets/fondo.png';
 }
