@@ -63,6 +63,11 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                       left: -48,
                       child: Image.asset(Personalizacion.gatoAsomado, width: 350),
                     ),
+                    Positioned(
+                    bottom: 2,
+                    right: 32,
+                    child: Image.asset(Personalizacion.gatoMoradoAsomado, width: 120),
+                    ),
                   ],
                 ),
               ),
