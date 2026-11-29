@@ -13,4 +13,9 @@ class Personalizacion {
   static const double radioDelBoton = 24;
   static const double radioPantalla = 20;
   static const double grosorBorde = 2;
+
+  //rutas
+  static const String gatoNumero = 'assets/gato_negro.png';
+  static const String gatoOperador = 'assets/gato_morado.png';
+  static const String gatoFuncion = 'assets/gato_azul.png';
 }
